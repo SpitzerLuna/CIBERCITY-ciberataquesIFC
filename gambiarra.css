@@ -1,0 +1,321 @@
+@charset "UTF-8";
+
+/* Paleta tirada do banner e da logo, se quiser mudar alguma coisa da logo,
+basta mecher nessa paleta */
+:root {
+    --azul-noite: #020617;
+    --azul-marinho: #0a1a4a;
+    --azul-menu: #2b57c9;
+    --azul-menu-escuro: #1f43a0;
+    --azul-luz: #6f9bff;
+    --branco: #ffffff;
+}
+
+  /*------*/
+ /*FONTES*/
+/*------*/
+
+
+@font-face {
+    font-family: "Oswald";
+    src: url("Fontes/static/Oswald-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "BlackOpsOne";
+    src: url("Fontes/BlackOpsOne-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "ScienceGothic";
+    src: url(Fontes/ScienceGothic-VariableFont_CTRS\,slnt\,wdth\,wght.ttf) format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+* {
+    box-sizing: border-box; /*Para que o padding e margin não utrapasse o tamanho da tela*/
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif; /*Diversas fontes para caso a primeira*/
+    color: #111;                                         /*não tenha no navegador*/                                          
+    background-color: #f4f5f7;
+}
+
+  /*--------------*/
+ /*MENU DE ACESSO*/
+/*--------------*/
+
+nav#AcessoRapido {
+    position: sticky; /*faz com que a barra fique no topo mesmo que role a página*/
+    top: 0;
+    z-index: 10; /*garante que fique sempre na frente do conteúdo*/
+    background-color: var(--azul-menu);
+    box-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
+}
+
+nav#AcessoRapido ol {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 24px;
+    max-width: 1100px;
+    display: flex;
+    flex-wrap: wrap; /*quebra os items quando não cabem lado a lado*/
+    align-items: center;
+    justify-content: flex-start; /*alinha os items a esquerda*/
+    gap: 6px;
+}
+
+nav#AcessoRapido li {
+    margin: 0;
+}
+
+nav#AcessoRapido a {
+    display: block; /*faz que o link ocupe todo o espaço do item da lista*/
+    padding: 15px 14px;
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+nav#AcessoRapido a:hover {
+    background-color: var(--azul-menu-escuro);
+    border-bottom-color: var(--azul-luz);
+}
+/*para quando usar o tab*/
+nav#AcessoRapido a:focus-visible { 
+    outline: 3px solid var(--branco);
+    outline-offset: -3px;
+}
+
+/* Página em que o visitante está */
+nav#AcessoRapido a.PaginaAtual {
+    color: #cfdcff;
+    border-bottom-color: var(--branco);
+}
+
+
+  /*-------------*/
+ /*LOGOS DO MENU*/
+/*-------------*/ 
+
+
+nav#AcessoRapido li.LogosMenu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+nav#AcessoRapido li.LogosMenu a {
+    padding: 7px 0;
+    border-bottom: none;
+}
+
+nav#AcessoRapido li.LogosMenu a:hover {
+    background-color: transparent;
+}
+
+nav#AcessoRapido li.LogosMenu img.PNG1 {
+    display: block;
+    height: 34px;
+    width: auto;
+}
+
+nav#AcessoRapido li.LogosMenu img.PNG2 {
+    display: block;
+    height: 34px;
+    width: auto;
+}
+  /*------*/
+ /*BANNER*/
+/*------*/
+
+header.Cabeçalho {
+    width: 100%;
+    background-color: var(--azul-noite);
+    background-image: url("Imagens/Banner.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+  /*----*/
+ /*LOGO*/
+/*----*/
+
+div.ContainerLogoCentral {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    min-height: 300px;
+    padding: 30px 24px;
+}
+
+img.LogoCentral {
+    width: 190px;
+    height: 190px;
+    display: block;
+    border: solid 4px var(--branco);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(43, 87, 201, 0.55);
+}
+
+div.TituloSite {
+    padding-left: 28px;
+    border-left: solid 3px var(--azul-luz);
+    color: var(--branco);
+}
+
+div.TituloSite h1 {
+    margin: 0;
+    font-family: ScienceGothic,'Arial Black', Arial, sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+div.TituloSite p {
+    margin: 10px 0 0;
+    font-size: 18px;
+    color: #cfdcff;
+}
+
+  /*--------*/
+ /*CONTEÚDO*/
+/*--------*/
+
+article {
+    max-width: 1100px;
+    min-height: 300px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    background-color: var(--branco);
+}
+
+footer {
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    min-height: 90px;
+    padding: 24px;
+    text-align: center;
+}
+
+h4.Produtores {
+    margin-top: -30px;
+    margin-bottom: 40px;
+    font-weight: 200;
+
+}
+
+.Subtítulo {
+    font-weight: 2000;
+    font-family: BlackOpsOne, 'Times New Roman', Times, serif;
+    border-radius: 10px;
+    padding: 10px 10px 10px;
+    color: var(--azul-marinho);
+    letter-spacing: 1px;
+}
+
+h3.Subtítulo {
+    border: 2px solid var(--azul-noite);
+    width: fit-content;
+    font-family: Oswald, 'Times New Roman', Times, serif;
+}
+
+p {
+    text-indent: 20px;
+}
+
+  /*-------*/
+ /*IMAGENS*/
+/*-------*/
+figure.ContainerImagem {
+    margin: 20px 0;
+}
+
+img.ImagemNotícia {
+    display: block;
+    width: 95%;
+    height: auto;
+}
+
+figcaption.DescriçãoImagem {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #555;
+    text-align: center;
+}
+  /*------*/
+ /*FOOTER*/
+/*------*/
+
+footer {
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    padding: 32px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    text-align: left;
+}
+
+div.RodapeMarca {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+img.LogoRodape {
+    width: 70px;
+    height: 70px;
+    display: block;
+    border: solid 3px var(--branco);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(43, 87, 201, 0.55);
+}
+
+span.NomeRodape {
+    font-family: ScienceGothic, "Arial Black", Arial, sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+div.RodapeInfo {
+    padding-left: 40px;
+    border-left: solid 3px var(--azul-luz);
+}
+
+footer p {
+    margin: 4px 0;
+    font-size: 14px;
+    text-indent: 0;
+    color: #cfdcff;
+}
+
+footer a {
+    color: var(--branco);
+    font-weight: 700;
+}
+
+footer a:hover {
+    color: var(--azul-luz);
+}
